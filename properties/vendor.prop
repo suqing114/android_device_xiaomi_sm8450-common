@@ -187,8 +187,8 @@ media.c2.hal.selection=aidl
 ro.vendor.extension_library=libqti-perfd-client.so
 
 # Sensors
-ro.vendor.sensors.xiaomi.double_tap=true
-ro.vendor.sensors.xiaomi.single_tap=true
+ro.vendor.sensors.xiaomi.double_tap?=true
+ro.vendor.sensors.xiaomi.single_tap?=true
 
 # SSR
 persist.vendor.ssr.restart_level=ALL_ENABLE
