@@ -32,16 +32,26 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 $(call inherit-product, vendor/xiaomi/sm8450-common/sm8450-common-vendor.mk)
 
 # A/B
+# The FILESYSTEM_TYPE_* here is baked into the OTA payload metadata and is the
+# fs type update_engine uses to mount each partition at /postinstall. It must
+# match the image fs type; liuqin builds EROFS images (see its BoardConfig.mk).
+# BoardConfig variables are not visible during product config, so key on the
+# product name.
+ifneq (,$(filter lineage_liuqin miku_liuqin,$(TARGET_PRODUCT)))
+liuqin_postinstall_fs_type := erofs
+else
+liuqin_postinstall_fs_type := ext4
+endif
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
     POSTINSTALL_PATH_system=system/bin/otapreopt_script \
-    FILESYSTEM_TYPE_system=ext4 \
+    FILESYSTEM_TYPE_system=$(liuqin_postinstall_fs_type) \
     POSTINSTALL_OPTIONAL_system=true
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_vendor=true \
     POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
-    FILESYSTEM_TYPE_vendor=ext4 \
+    FILESYSTEM_TYPE_vendor=$(liuqin_postinstall_fs_type) \
     POSTINSTALL_OPTIONAL_vendor=true
 
 PRODUCT_PACKAGES += \
