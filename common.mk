@@ -58,8 +58,7 @@ PRODUCT_PACKAGES += \
     libaudiocorehal.default:64 \
     libaudiocorehal.qti:64 \
     libaudioeffecthal.qti:64 \
-    libsoundtriggerhal.qti:64 \
-    qtiaudiohalvendorextn:64
+    libsoundtriggerhal.qti:64
 
 PRODUCT_PACKAGES += \
     audioadsprpcd
