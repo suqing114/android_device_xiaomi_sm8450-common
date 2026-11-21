@@ -1,5 +1,5 @@
 # Audio
-ro.audio.ihaladaptervendorextension_enabled=true
+ro.audio.ihaladaptervendorextension_enabled=false
 
 # Bluetooth
 bluetooth.ble.iso_max_connection_interval=40
