@@ -1,0 +1,4 @@
+# The charging control nodes live in /sys/class/qcom-battery. Without access the HAL retries
+# access() forever in its constructor and never registers.
+r_dir_file(hal_lineage_health_default, vendor_sysfs_battery_supply)
+allow hal_lineage_health_default vendor_sysfs_battery_supply:file rw_file_perms;
